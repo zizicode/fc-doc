@@ -1,0 +1,40 @@
+.detail-activity {
+    width: 100%;
+    margin-right: 20px;
+    padding: 10px 0;
+
+    * a {
+        color: $text-link;
+        width: max-content;
+    }
+
+    * h4 {
+        color: $text-muted;
+        font-size: .7rem;
+    }
+}
+
+.detail-activity .details {
+    user-select: none;
+    margin: 10px 0;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+
+    &.description {
+        width: 100%;
+        max-width: 400px;
+
+        p {
+            font-size: .9rem !important;
+        }
+    }
+
+    &.created_at{
+        p{
+            font-size: .8rem;
+            font-weight: 200;
+        }
+    }
+}

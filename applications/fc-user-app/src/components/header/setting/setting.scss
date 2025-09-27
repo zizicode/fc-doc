@@ -1,0 +1,58 @@
+.setting-header{
+    $width-sidebar-mobile: 768px;
+
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+
+    
+
+    .avatar{
+        width: 40px;
+        height: 40px;
+        border-radius: $border-radius-sm;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-transform: uppercase;
+        background-color: $bg-base-2-alpha;
+        border: 1px solid $border-color-light;
+        user-select: none;
+    }
+
+    .t-name_user{
+        display: flex;
+        flex-direction: column;
+        padding: 0 5px;
+        
+        & > span{
+            font-size: 0.7rem;
+
+            &:nth-child(2){
+                font-size: 0.6rem;
+                color: $text-muted;
+            }
+        }
+    }
+
+    & > button{
+        width: 30px;
+        height: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: transparent;
+        border-radius: $border-radius-sm;
+        color: $text-secondary;
+        font-size: 1rem;
+        border: none;
+
+        &:hover{
+            background-color: $bg-base-1-alpha;
+            border: 1px solid $border-color-light;
+            cursor: pointer;
+        }
+    }
+}

@@ -1,0 +1,121 @@
+.viewModalPlan {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+
+    .details {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        button {
+            width: max-content;
+            font-size: .7rem;
+            font-weight: 500;
+            display: flex;
+            gap: 3px;
+            align-items: center;
+        }
+
+        h5 {
+            color: $text-muted;
+            font-weight: 500;
+            font-size: .7rem;
+        }
+
+        p {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 5px;
+
+
+            &>span {
+                font-size: .7rem;
+            }
+
+            span:nth-child(1) {
+                font-weight: 700;
+                user-select: none;
+            }
+
+        }
+
+        .options {
+            display: flex !important;
+            flex-direction: row;
+            gap: 3px;
+        }
+    }
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.974);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 999;
+
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+
+    &.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    &.hide {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+.modal-question {
+
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+
+    transform: translateY(50px);
+    opacity: 0;
+    transition: all 0.3s ease;
+
+    &.open {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    &.close {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    .btn {
+        cursor: pointer;
+        transition: background 0.3s ease;
+
+        &.primary {
+            background: #4a90e2;
+            color: #fff;
+
+            &:hover {
+                background: #357ab8;
+            }
+        }
+
+        &.secondary {
+            background: #e0e0e0;
+
+            &:hover {
+                background: #ccc;
+            }
+        }
+    }
+}

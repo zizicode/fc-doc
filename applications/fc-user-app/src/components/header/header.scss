@@ -1,0 +1,39 @@
+header.header{
+    width: 100%;
+    height: 140px;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: auto  auto;
+    grid-template-rows: auto auto;
+    gap: 20px;
+
+    .toggle-btn{
+        width: 40px;
+        height: 40px;
+
+        background-color: transparent;
+        border-radius: $border-radius-sm;
+        border: 1px solid $border-color-light;
+        font-size: 1rem;
+        color: $color-cyan-accent;
+        cursor: pointer;
+
+        &:hover{
+            background-color: $bg-base-0-alpha;
+        }
+    }
+
+    h1{
+        flex: 1;
+        user-select: none;
+        white-space: nowrap;
+        font-size: 2.3rem;
+
+        display: flex;
+        align-items: center;
+        color: $button-text;
+        font-weight: 500;
+        gap: 20px;
+        grid-column: 1 / -1;
+    }
+}

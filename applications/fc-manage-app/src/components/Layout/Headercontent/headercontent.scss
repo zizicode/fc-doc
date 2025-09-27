@@ -1,0 +1,98 @@
+.header-content {
+  display: grid;
+  grid-template-columns: auto;
+
+  .slider-wrapper {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto;
+    overflow: hidden;
+    transition: max-height 250ms ease-in-out;
+
+    &.closed {
+      max-height: 30px; // solo el header
+    }
+
+    &.open {
+      max-height: 500px; // suficiente para cubrir el contenido
+    }
+
+    h5 {
+      user-select: none;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+
+      .arrow {
+        transition: transform 200ms ease-in-out;
+
+        &.on {
+          transform: rotate(90deg);
+        }
+      }
+    }
+
+    h1 {
+      font-size: 1.2rem;
+
+      span {
+        color: #313131;
+      }
+    }
+
+    .slider-list {
+      padding: 10px 0;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+
+      .slider-item {
+        min-width: max-content;
+        flex: 1 1 90px; // ✅ ocupa mínimo 90px, luego se ajusta
+        box-sizing: border-box; // ✅ padding y border dentro
+        border: 1px solid $border-color;
+        border-radius: 0.5rem;
+        padding: 0.5rem 0.8rem;
+        display: grid;
+        grid-template-rows: auto auto;
+        align-items: start; // ✅ evita estirado raro
+        overflow: hidden; // ✅ corta exceso de contenido
+        background-color: $white;
+
+        .icon_ {
+          color: $text-muted;
+        }
+
+        &>div {
+          display: block;
+
+          h6 {
+            font-weight: 300;
+            color: $text-muted;
+            margin: 0;
+            font-size: 0.8rem;
+            overflow: hidden;
+            text-overflow: ellipsis; // ✅ si es muy largo, corta con ...
+            white-space: nowrap;
+          }
+
+          p {
+            padding: 3px 0;
+            display: block;
+            font-size: 0.9rem !important;
+            font-weight: 500;
+            color: $text-dark-muted;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+        }
+      }
+    }
+  }
+}

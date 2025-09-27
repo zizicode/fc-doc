@@ -1,0 +1,72 @@
+html {
+    background-image: url('website-cover.jpg');
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: cover;
+    background-color: $bg-body;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0; // top: 0; right: 0; bottom: 0; left: 0;
+    z-index: -1; // detrás del contenido del body
+    background: $bg-base-1-alpha;
+    pointer-events: none;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    word-wrap: break-word;
+    list-style: none;
+    text-decoration: none;
+}
+
+html,
+body {
+    color: $text-primary;
+    font-family: "Inter", sans-serif;
+
+    min-height: 100vh;
+    min-width: 100vw;
+    overflow: hidden;
+
+    // & * div {
+    //     max-width: 1100px;
+    // }
+}
+
+.button {
+    background: $button-bg;
+    color: $button-text;
+    border: none;
+    border-radius: $border-radius-sm;
+    box-shadow: $shadow-sm;
+    padding: .3rem 1rem;
+
+    &:hover {
+        background: $button-bg-hover;
+    }
+}
+
+.input {
+    background: $input-bg;
+    border: 1px solid $input-border;
+    color: $input-text;
+
+    &::placeholder {
+        color: $input-placeholder;
+    }
+}
+
+.card{
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid $border-color-light;
+    border-radius: $border-radius-md;
+    background-color: $bg-base-0-alpha;
+    margin-top: 30px;
+    box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
+}

@@ -1,0 +1,102 @@
+.userTemplate {
+    width: 100%;
+    height: auto;
+  
+    .more {
+      display: block;
+      margin: $space-5 auto 0;
+      width: 100%;
+      font-size: $font-size-sm; // .8rem
+      text-align: center;
+      user-select: none;
+      cursor: pointer;
+      transition: $transition-colors;
+  
+      &:hover {
+        color: $primary;
+      }
+    }
+  
+    .profile {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: $space-3;
+      align-items: center;
+  
+      .profile-avatar {
+        position: relative;
+        width: 70px;
+        height: 70px;
+        overflow: hidden;
+        background-color: $border-color;
+        border-radius: $radius-full;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        margin: auto;
+  
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: $radius-full;
+        }
+      }
+    }
+  
+    .detalles {
+      padding: $space-1 0;
+      display: flex;
+      flex-direction: column;
+      gap: $space-3;
+  
+      p {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        font-size: $font-size-sm;
+        margin: 0;
+  
+        span:nth-child(1) {
+          color: $text-dark-muted;
+          font-weight: $font-weight-light;
+        }
+  
+        span:nth-child(2) {
+          font-weight: $font-weight-medium;
+          font-size: $font-size-xs;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+  
+      .status {
+        padding: 2px 10px;
+        border-radius: $radius-sm;
+        font-size: $font-size-xl; // usar un tamaño extra pequeño
+        text-align: center;
+        color: $text-light;
+        width: max-content;
+  
+        &.active {
+          background-color: $success;
+        }
+  
+        &.inactive {
+          background-color: $error;
+        }
+      }
+    }
+  
+    .cards_details {
+      width: 100%;
+      padding: $space-1 0;
+      display: flex;
+      flex-direction: column;
+      gap: $space-1;
+      flex-wrap: wrap;
+    }
+  }
+  

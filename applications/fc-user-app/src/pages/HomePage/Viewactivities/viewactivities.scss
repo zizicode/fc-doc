@@ -1,0 +1,28 @@
+.view-activities{
+    h2{
+        font-weight: 500;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 5px;
+
+        button{
+            padding: 5px 10px;
+            background-color: transparent;
+            color: $color-cyan-accent-text;
+            border: 1px solid $color-cyan-accent-text;
+            border-radius: $border-radius-sm;
+            cursor: pointer;
+        }
+    }
+
+    .empty-activities{
+        width: 100%;
+        color: $text-muted;
+        font-size: 0.9rem;
+        font-style: italic;
+        margin: 10px 0;
+        padding: 10px;
+        border-left: 3px solid $text-muted;
+    }
+}

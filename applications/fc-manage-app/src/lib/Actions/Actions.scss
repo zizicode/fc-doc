@@ -1,0 +1,66 @@
+.menu-container {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  outline: none;
+
+  .menu-main-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: $radius-full;
+    border: $border-width-thin solid $border-color;
+    background: $gray-50;
+    color: $text-dark;
+    cursor: pointer;
+    box-shadow: $shadow-sm;
+    transition: $transition-all-base;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &:hover {
+      background: $gray-100;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: $focus-ring;
+    }
+  }
+
+  .menu-options {
+    display: flex;
+    gap: $space-2;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: $transition-all-base;
+    margin-left: $space-2;
+  }
+
+  // 🔑 Aquí la magia: cuando el contenedor o hijo tenga focus
+  &:focus-within .menu-options {
+    max-width: 500px; // se expande horizontal
+    opacity: 1;
+  }
+
+  .menu-option-btn {
+    width: 29px;
+    height: 29px;
+    border-radius: $radius-full;
+    border: $border-width-thin solid $border-color;
+    background: $bg-white;
+    color: $text-dark;
+    cursor: pointer;
+    box-shadow: $shadow-sm;
+    transition: $transition-all-base;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &:hover {
+      background: $gray-100;
+      border-color: $gray-300;
+    }
+  }
+}

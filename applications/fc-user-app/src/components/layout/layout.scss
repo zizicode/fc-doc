@@ -1,0 +1,77 @@
+// Dimensiones básicas
+$layout-height: 100vh;
+$layout-width: 100vw;
+
+// Sidebar
+$sidebar-expanded: 220px;
+$sidebar-collapsed: 60px;
+$sidebar-bg: $bg-base-1-alpha;
+$sidebar-color: white;
+$sidebar-transition: 0.3s ease;
+$icon-size: $sidebar-collapsed - 20px;
+
+// Breakpoints
+$breakpoint-mobile: 768px;
+
+// Z-index
+$z-index-sidebar-mobile: 20;
+
+// Otros
+$padding-sidebar: 1rem;
+$padding-sidebar-collapsed: 0.5rem;
+
+
+.layout {
+  display: flex;
+  width: 100%;
+  min-height: $layout-height;
+  overflow: hidden;
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left $sidebar-transition;
+    padding: 1rem 0.3rem 1rem 1rem;
+
+    .content {
+      flex: 1;
+      overflow-y: auto; // solo scroll vertical
+      overflow-x: hidden; // oculta scroll horizontal si aparece
+      max-height: calc(100vh - 2rem - 140px); // asegura que no exceda el contenedor padre
+      padding-right: 0.5rem; // deja espacio para el scrollbar si lo necesitas
+
+      /* Scrollbar personalizado */
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: $bg-base-1-alpha; // fondo oscuro del track
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: $bg-base-1-alpha; // color principal del thumb
+        border-radius: 4px;
+
+        &:hover {
+          background-color: $bg-base-2-alpha; // color al hacer hover
+        }
+      }
+
+      /* Firefox */
+      scrollbar-width: thin;
+      scrollbar-color:  $bg-base-2 $bg-base-1-alpha;
+    }
+
+    @media screen and (min-width: #{($breakpoint-mobile + 1)}) {
+      .layout div.desktop-collapsed+& {
+        margin-left: $sidebar-collapsed;
+      }
+    }
+
+    @media screen and (max-width: $breakpoint-mobile) {
+      margin-left: 0;
+    }
+  }
+}

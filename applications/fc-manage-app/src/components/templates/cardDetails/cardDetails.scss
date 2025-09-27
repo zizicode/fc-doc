@@ -1,0 +1,47 @@
+.card_details_modal {
+    width: max-content;
+    display: grid;
+    grid-template-columns: auto;
+    grid-template-rows: auto auto;
+    border: 1px dashed $bg-muted;
+    flex: 1;
+
+    h5 {
+        padding: 3px;
+        display: flex;
+        border-radius: 3px 3px 0 0;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px 3px;
+        background-color: $bg-muted;
+
+        & > a{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        span {
+            font-size: .6rem;
+        }
+    }
+
+    .content_detail {
+        display: flex;
+        flex-wrap: nowrap;
+        font-weight: 100 !important;
+        padding: 3px;
+
+        & > span{
+            font-weight: 100 !important;
+            font-size: .88rem;
+        }
+
+        &>input {
+            border: none;
+            padding: 0px;
+            font-weight: 100;
+        }
+    }
+}

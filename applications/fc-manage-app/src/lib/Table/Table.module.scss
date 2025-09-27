@@ -1,0 +1,313 @@
+.tableContainer {
+    background: $bg-white;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-md;
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+}
+
+.tableHeader {
+    padding: $space-4;
+    border-bottom: 1px solid $border-color;
+    background: $gray-50;
+}
+
+.searchAndControls {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    flex-wrap: wrap;
+    margin-bottom: $space-3;
+
+    @media (max-width: $breakpoint-sm) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.searchInput {
+    flex: 1;
+    min-width: 200px;
+    padding: $space-2 $space-3;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    font-size: $font-size-sm;
+    transition: $transition-colors;
+
+    &:focus {
+        outline: none;
+        border-color: $primary;
+        box-shadow: $focus-ring;
+    }
+
+    @media (max-width: $breakpoint-sm) {
+        min-width: auto;
+    }
+}
+
+.controlButtons {
+    display: flex;
+    gap: $space-2;
+    align-items: center;
+}
+
+.button {
+    padding: $space-2 $space-3;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    background: $bg-white;
+    color: $text-dark;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    cursor: pointer;
+    transition: $transition-all-base;
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    white-space: nowrap;
+
+    &:hover {
+        background: $gray-50;
+        border-color: $gray-300;
+    }
+
+    &.primary {
+        background: $primary;
+        color: $text-light;
+        border-color: $primary;
+
+        &:hover {
+            background: $primary-hover;
+        }
+    }
+
+    &.active {
+        background: $primary-light;
+        border-color: $primary;
+        color: $primary;
+    }
+}
+
+.editSection {
+    background: $bg-light-alt;
+    border-bottom: 1px solid $border-color;
+    padding: $space-4;
+    animation: slideDown 200ms ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.editHeader {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    margin-bottom: $space-3;
+
+    h3 {
+        margin: 0;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $text-dark;
+    }
+}
+
+.tableWrapper {
+    overflow: auto;
+    max-height: 70vh;
+
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $gray-100;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $gray-300;
+        border-radius: $radius-full;
+
+        &:hover {
+            background: $gray-400;
+        }
+    }
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-sm;
+    min-width: 600px;
+}
+
+.tableHead {
+    background: $gray-50;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.headerCell {
+    padding: $space-3 $space-4;
+    text-align: left;
+    font-weight: $font-weight-semibold;
+    color: $text-dark;
+    border-bottom: 2px solid $border-color;
+    white-space: nowrap;
+
+    &.fixed {
+        width: 50px;
+        position: sticky;
+        right: 0;
+        background: $gray-50;
+        z-index: 11;
+    }
+}
+
+.tableBody {
+    tr {
+        transition: $transition-colors;
+
+        &:hover {
+            background: $gray-50;
+        }
+
+        &:not(:last-child) {
+            border-bottom: 1px solid $border-color;
+        }
+    }
+}
+
+.bodyCell {
+    position: relative;
+    overflow: visible;
+    padding: $space-3 $space-4;
+    color: $text-dark;
+    vertical-align: middle;
+
+    &.fixed {
+  position: sticky;
+  right: 0;
+  background: $bg-white;
+  border-left: 1px solid $border-color;
+  z-index: 5;
+
+  // 👉 comportamiento independiente
+  width: auto !important;    // ignora ancho de la tabla
+  max-width: none;           // sin límite
+  white-space: nowrap;       // que no se corte
+}
+    .tableBody tr:hover & {
+        &.fixed {
+            background: $gray-50;
+        }
+    }
+}
+
+
+.configButton {
+    padding: $space-1 $space-2;
+    border: 1px solid $gray-300;
+    border-radius: $border-radius;
+    background: $bg-white;
+    color: $text-muted;
+    cursor: pointer;
+    transition: $transition-all-base;
+    font-size: $font-size-xs;
+
+    &:hover {
+        background: $gray-50;
+        color: $text-dark;
+        border-color: $gray-400;
+    }
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $space-4;
+    border-top: 1px solid $border-color;
+    background: $gray-50;
+
+    @media (max-width: $breakpoint-sm) {
+        flex-direction: column;
+        gap: $space-3;
+    }
+}
+
+.paginationInfo {
+    font-size: $font-size-sm;
+    color: $text-muted;
+}
+
+.paginationControls {
+    display: flex;
+    gap: $space-2;
+    align-items: center;
+}
+
+.pageButton {
+    padding: $space-1 $space-2;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    background: $bg-white;
+    color: $text-dark;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    transition: $transition-all-base;
+    min-width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover:not(:disabled) {
+        background: $gray-50;
+        border-color: $gray-300;
+    }
+
+    &.active {
+        background: $primary;
+        color: $text-light;
+        border-color: $primary;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.emptyState {
+    text-align: center;
+    padding: $space-12 $space-4;
+    color: $text-muted;
+
+    .emptyIcon {
+        font-size: $font-size-4xl;
+        margin-bottom: $space-4;
+        opacity: 0.5;
+    }
+
+    .emptyText {
+        font-size: $font-size-lg;
+        margin-bottom: $space-2;
+    }
+
+    .emptySubtext {
+        font-size: $font-size-sm;
+    }
+}

@@ -1,0 +1,190 @@
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 99998;
+  background-color: rgba(243, 243, 243, 0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.backdrop-enter {
+    background-color: rgba(243, 243, 243, 0.589);
+  }
+
+  &.backdrop-exit {
+    background-color: rgba(243, 243, 243, 0);
+  }
+
+  .modal {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 0.6rem;
+    border: 2px solid #efeeee;
+    padding: 1rem;
+    max-width: 500px;
+    width: max-content;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
+      rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    
+    width: max-content;
+    height: auto;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                width 0.25s ease-out,
+                height 0.25s ease-out;
+
+    &.modal-enter {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      animation: modalBounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    }
+
+    &.modal-exit {
+      opacity: 0;
+      transform: scale(0.85) translateY(20px);
+      transition: all 0.25s cubic-bezier(0.4, 0, 1, 1);
+    }
+  }
+
+  .header-modal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    gap: 10px;
+
+    button {
+      width: 30px;
+      height: 30px;
+      border-radius: 20px;
+      font-size: 1rem;
+      padding: 0;
+      border: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      color: #666;
+      background-color: transparent;
+
+      &:hover {
+        background-color: #ff4757;
+        color: #ffffff;
+        transform: scale(1.1);
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+    }
+  }
+
+  .body-modal {
+    margin: 7px 4px auto;
+    padding: 15px 0;
+    border-top: 1px solid #e0e0e0;
+    transition: all 0.3s ease-out;
+  }
+}
+
+@keyframes modalBounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02) translateY(-5px);
+  }
+  75% {
+    opacity: 0.95;
+    transform: scale(0.99) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes contentResize {
+  0% {
+    transform: scale(0.98);
+  }
+  50% {
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.modal.content-changing {
+  animation: contentResize 0.3s ease-out;
+}
+
+.modal-backdrop .template_modal {
+  width: 100%;
+  max-width: 350px;
+  transition: all 0.3s ease-out;
+
+  .container_details_modal {
+    margin: 10px 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    transition: all 0.2s ease-out;
+  }
+
+  .options {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    transition: all 0.2s ease-out;
+
+    & > div {
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+      gap: 10px;
+      transition: all 0.2s ease-out;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop,
+  .modal-backdrop .modal {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-backdrop .modal {
+    margin: 1rem;
+    max-width: calc(100vw - 2rem);
+    
+    &.modal-enter {
+      transform: scale(1) translateY(0);
+      animation: modalSlideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+  }
+}
+
+@keyframes modalSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

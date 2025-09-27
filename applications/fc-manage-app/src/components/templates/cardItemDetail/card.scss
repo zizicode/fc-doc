@@ -1,0 +1,28 @@
+.card_item_details {
+    flex: 1;
+    min-width: max-content;
+    padding: $space-1 0;
+    display: flex;
+    align-items: center; // centra todo
+    justify-content: space-between;
+    gap: $space-1; // separación entre span y p
+    text-align: center;
+  }
+  
+  .card_item_details span {
+    font-size: $font-size-sm; // .86rem aprox
+    font-weight: $font-weight-medium;
+    color: $text-dark;
+    
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+  
+  .card_item_details p {
+    font-size: $font-size-xs; // .8rem
+    font-weight: $font-weight-light; // 200-300
+    color: $text-dark-muted;
+    margin: 0;
+  }
+  

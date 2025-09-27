@@ -1,0 +1,97 @@
+@use 'sass:color';
+// En variables.scss
+$bg-base-1: #021112;
+$bg-base-2: #0c1d1d;
+$bg-base-3: #143e3e;
+
+$bg-base-0-alpha: rgba(2, 9, 8, 0.766);
+$bg-base-1-alpha: rgba(2, 17, 18, 0.90);
+$bg-base-2-alpha: rgba(12, 29, 29, 0.85);
+$bg-base-3-alpha: rgba(20, 62, 62, 0.85);
+
+// =====================================
+// 🎨 Color Palette (Dark Futuristic)
+// =====================================
+
+$color-black-deep: #021112;    // Fondo principal
+$color-black-soft: #0c1d1d;    // Fondo secundario / cards
+$color-navy-muted: #0a1b1f;    // Componentes / inputs
+$color-cyan-dark: #143e3e;     // Bordes / hover fondo
+$color-cyan-accent: #116d74;   // Botones / primario
+$color-cyan-accent-text: #0a8e78;   // Botones / primario
+
+// ============================
+// ✨ Complementary Colors
+// ============================
+
+$color-white: #ffffff;
+$color-gray-light: #d0d0d0;
+$color-gray-medium: #a5a5a5;
+$color-gray-dark: #5a5a5a;
+
+$color-success: #2ecc71;       // Verde éxito
+$color-warning: #f39c12;       // Amarillo advertencia
+$color-error: #e74c3c;         // Rojo error
+$color-info: #3498db;          // Azul informativo
+
+// ============================
+// 🖋️ Text
+// ============================
+
+$text-primary: $color-white;
+$text-secondary: $color-gray-medium;
+$text-muted: $color-gray-dark;
+$text-inverted: $color-black-soft;
+
+// ============================
+// 🧱 Backgrounds
+// ============================
+
+$bg-body: $color-black-deep;
+$bg-surface: $color-black-soft;
+$bg-component: $color-navy-muted;
+$bg-card: $color-black-soft;
+$bg-input: $color-navy-muted;
+$bg-hover: $color-cyan-dark;
+$bg-button: $color-cyan-accent;
+
+// ============================
+// 📌 Borders
+// ============================
+
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 16px;
+
+$border-color: $color-cyan-dark;
+$border-color-light: rgba($color-cyan-dark, 0.3);
+
+// ============================
+// ☁️ Shadows
+// ============================
+
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+$shadow-md: 0 4px 10px rgba(0, 0, 0, 0.3);
+$shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+// ============================
+// 🧩 Components
+// ============================
+
+$button-bg: $color-cyan-accent;
+$button-bg-hover: color.adjust($color-cyan-accent, $lightness: -10%);
+$button-text: $text-primary;
+
+$input-bg: $bg-input;
+$input-border: $border-color;
+$input-text: $text-primary;
+$input-placeholder: $text-muted;
+
+// ============================
+// 🕶️ UI State Colors
+// ============================
+
+$state-success: $color-success;
+$state-warning: $color-warning;
+$state-error: $color-error;
+$state-info: $color-info;

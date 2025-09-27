@@ -1,0 +1,77 @@
+
+.custom-select {
+    position: relative;
+    display: inline-block;
+    width: 220px; // tamaño moderado
+  
+    &__trigger {
+      width: 100%;
+      height: $input-height;
+      background: $bg-light;
+      border: $border-width-thin $border-style $border-color;
+      border-radius: $border-radius;
+      padding: 0 $space-3;
+      font-size: $font-size-sm;
+      color: $text-dark;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: $shadow-sm;
+      transition: $transition-all-base;
+  
+      &:hover {
+        border-color: $primary;
+      }
+  
+      &:focus {
+        outline: none;
+        box-shadow: $focus-ring;
+      }
+  
+      .placeholder {
+        color: $text-muted;
+      }
+  
+      .arrow {
+        font-size: $font-size-sm;
+        color: $text-muted;
+      }
+    }
+  
+    &__options {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      width: 100%;
+      max-height: 200px;
+      overflow-y: auto;
+      background: $bg-light;
+      border: $border-width-thin $border-style $border-color;
+      border-radius: $border-radius;
+      box-shadow: $shadow-md;
+      z-index: $z-dropdown;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+  
+    &__option {
+      padding: $space-2 $space-3;
+      font-size: $font-size-sm;
+      color: $text-dark;
+      cursor: pointer;
+      transition: $transition-all-fast;
+  
+      &:hover {
+        background: $primary-light;
+        color: $primary-active;
+      }
+  
+      &.selected {
+        background: $primary-light;
+        color: $primary;
+        font-weight: $font-weight-medium;
+      }
+    }
+  }

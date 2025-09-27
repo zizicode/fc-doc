@@ -1,0 +1,160 @@
+@use "sass:color" as color;
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    word-wrap: break-word;
+    list-style: none;
+    text-decoration: none;
+}
+
+html,
+body,
+main {
+    min-width: 100vw;
+    min-height: 100vh;
+    overflow: hidden;
+
+    display: block; 
+
+    background-color: $bg-light;
+    color: $text-dark;
+    font-family: "Inter", sans-serif;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+}
+
+// 
+
+// ==========================================
+// 🎨 Inputs genéricos
+// ==========================================
+input,
+textarea,
+select {
+  border: 1px solid $border-color;
+  border-radius: $radius-base;
+  padding: $space-2 $space-3;
+  font-size: $font-size-base;
+  color: $gray-900;
+  background: $white;
+  transition: $transition-all-base;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: $focus-ring;
+  }
+
+  &:disabled {
+    background: $gray-100;
+    color: $gray-400;
+    cursor: not-allowed;
+  }
+}
+
+// Botones genéricos
+button {
+  border: 1px solid $border-color;
+  border-radius: $radius-base;
+  padding: $space-1 ;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: $transition-all-base;
+  background: $white;
+  color: $gray-900;
+
+  &:hover:not(:disabled) {
+    background: $gray-50;
+  }
+
+  &:disabled {
+    background: $gray-100;
+    color: $gray-400;
+    cursor: not-allowed;
+  }
+
+  &.full-width {
+    width: 100%;
+  }
+
+  &.btn-sm {
+    padding: $space-1 $space-2;
+    font-size: $font-size-sm;
+  }
+
+  &.btn-lg {
+    padding: $space-3 $space-5;
+    font-size: $font-size-lg;
+  }
+
+  &.guardar {
+    background: $success;
+    color: $white;
+    border-color: color.scale($success, $lightness: 10%);
+
+    &:hover {
+      background: color.scale($success, $lightness: 7%);
+    }
+  }
+
+  &.editar {
+    background: $primary;
+    color: $white;
+    border-color: color.scale($primary, $lightness:10%);
+
+    &:hover {
+      background: color.scale($primary, $lightness: 7%);
+    }
+  }
+
+  &.eliminar {
+    background: $error;
+    color: $white;
+    border-color: color.scale($error, $lightness:10%);
+
+    &:hover {
+      background:color.scale($error, $lightness:7%);
+    }
+  }
+
+  &.bloquear {
+    background: $warning;
+    color: $white;
+    border-color: color.scale($warning, $lightness: 10%);
+
+    &:hover {
+      background: color.scale($warning, $lightness:7%);
+    }
+  }
+
+  &.activar {
+    background: $success-light;
+    color: $success;
+    border-color: $success;
+
+    &:hover {
+      background: $success;
+      color: $white;
+    }
+  }
+
+  &.desactivar {
+    background: $gray-300;
+    color: $gray-700;
+    border-color: $gray-400;
+
+    &:hover {
+      background: $gray-400;
+      color: $gray-900;
+    }
+  }
+}

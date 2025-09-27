@@ -1,0 +1,152 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  background: $gray-50;
+  color: $gray-900;
+
+  // ===== Overlay para móviles =====
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: $z-modal-backdrop;
+    animation: fadeIn $transition-base;
+    z-index: 99;
+  }
+
+  // ===== Sidebar =====
+  .sidebar {
+    width: 260px;
+    background: $white;
+    border-right: $border-width-thin $border-style $gray-200;
+    box-shadow: $shadow-md;
+    transition: transform $transition-base;
+    display: flex;
+    flex-direction: column;
+    z-index: $z-fixed;
+
+    .logo {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $primary;
+      padding: $space-6 $space-4;
+      border-bottom: $border-width-thin $border-style $gray-200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav {
+      flex: 1;
+      padding: $space-4;
+      display: flex;
+      flex-direction: column;
+      gap: $space-2;
+
+      a {
+        display: flex;
+        align-items: center;
+        gap: $space-3;
+        padding: $space-3 $space-4;
+        border-radius: $radius-lg;
+        color: $gray-700;
+        font-weight: $font-weight-medium;
+        text-decoration: none;
+        transition: $transition-colors;
+
+        &:hover {
+          background: $gray-100;
+          color: $primary;
+        }
+
+        &.active {
+          background: $primary-active;
+          color: $white;
+          font-weight: $font-weight-semibold;
+        }
+      }
+    }
+
+    // ===== Mobile oculto =====
+    @media (max-width: $breakpoint-md) {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      transform: translateX(-100%);
+      &.open {
+        transform: translateX(0);
+      }
+    }
+  }
+
+  // ===== Main (contenido) =====
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    // Topbar
+    .topbar {
+      height: 60px;
+      background: $white;
+      border-bottom: $border-width-thin $border-style $gray-200;
+      box-shadow: $shadow-sm;
+      display: flex;
+      align-items: center;
+      gap: $space-4;
+      padding: 0 $space-4;
+      position: sticky;
+      top: 0;
+      z-index: $z-sticky;
+
+      .menu-btn {
+        background: none;
+        border: none;
+        font-size: $font-size-xl;
+        cursor: pointer;
+        color: $gray-600;
+        display: none;
+        &:hover {
+          color: $primary;
+        }
+        @media (max-width: $breakpoint-md) {
+          display: block;
+        }
+      }
+
+      .page-title {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $gray-800;
+      }
+    }
+
+    // Contenido
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: $space-6;
+      background: $gray-50;
+
+      section {
+        background: $white;
+        border-radius: $radius-md;
+        box-shadow: $shadow-base;
+        padding: $space-6 $space-5 $space-2 $space-5;
+        min-height: max-content;
+      }
+    }
+  }
+}
+
+// ===== Animaciones =====
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
